@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#15171a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<title>Memory Rooms</title>
+<link rel="icon" href="./icon-180.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-BOCiiPbb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-tvYqN-kG.css">
+</head>
+<body>
+<svg hidden><defs>
+  <g id="i-plan"><path d="M4 4h16v16H4zM4 11h7M11 4v4M11 14v6M15 11h5"/></g>
+  <g id="i-walk"><circle cx="13" cy="4.6" r="1.7"/><path d="M12.6 8.6 9.4 10.4 8.6 13.6M12.6 8.6l1 5.2-3 6.6M13.6 13.8l3 2.6.8 4M13 9.6l2.2 2.4 3 .6"/></g>
+  <g id="i-orbit"><path d="M12 3.6 19.6 8v8L12 20.4 4.4 16V8zM4.6 8.1 12 12.4l7.4-4.3M12 12.4v7.8"/></g>
+  <g id="i-chair"><path d="M7 11.5V7a2.5 2.5 0 0 1 2.500-2.500h5A2.500 2.500 0 0 1 17 7v4.500M5.500 10.500A1.800 1.800 0 0 1 7.300 12.300V14h9.400v-1.700a1.800 1.800 0 1 1 3 1.350V17.500H4.300v-3.850a1.800 1.800 0 0 1 1.200-3.150zM6.500 17.500V20M17.500 17.500V20"/></g>
+  <g id="i-sun"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.700 5.700l1.400 1.400M16.900 16.900l1.400 1.400M5.700 18.300l1.400-1.400M16.900 7.100l1.400-1.400"/></g>
+  <g id="i-more"><path d="M5 7h14M5 12h14M5 17h14"/></g>
+  <g id="i-play"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor" stroke-linejoin="round"/></g>
+  <g id="i-ruler"><path d="M3.500 15.500 15.500 3.500l5 5-12 12zM7 12l2 2M10 9l2.600 2.600M13 6l2 2"/></g>
+  <g id="i-undo"><path d="M8.500 5 4.500 9l4 4M4.800 9H14a5 5 0 0 1 0 10h-3.500"/></g>
+  <g id="i-redo"><path d="m15.500 5 4 4-4 4M19.200 9H10a5 5 0 0 0 0 10h3.500"/></g>
+  <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+  <g id="i-left"><path d="M4.500 4.500v5h5M5 9.300A7.600 7.600 0 1 1 4.600 14"/></g>
+  <g id="i-right"><path d="M19.500 4.500v5h-5M19 9.300A7.600 7.600 0 1 0 19.400 14"/></g>
+  <g id="i-open"><path d="M5 20V4h9v16M14 5.500l5 2V22l-5-2M3 20h11M11 12v.600"/></g>
+  <g id="i-copy"><path d="M9 9h10.500v10.500H9zM15 9V4.500H4.500V15H9"/></g>
+  <g id="i-bin"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.900 12.500h9.200L17.500 7M10.200 10.500v5.500M13.800 10.500v5.500"/></g>
+  <g id="i-close"><path d="m6 6 12 12M18 6 6 18"/></g>
+  <g id="i-check"><path d="m5 12.500 4.500 4.500L19 7.500"/></g>
+  <g id="i-lamp"><path d="M8 4h8l3 8H5zM12 12v7M8.500 19.500h7"/></g>
+</defs></svg>
+
+<canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
+<div id="fade" aria-hidden="true"></div>
+
+<header id="top"><strong id="where"></strong><span id="title"></span></header>
+<p id="hint" role="status"></p>
+<div id="stick" aria-hidden="true"><i></i></div>
+
+<div id="moveBar" hidden><button id="undo" class="ic" aria-label="Undo"><svg><use href="#i-undo"/></svg></button><button id="redo" class="ic" aria-label="Redo"><svg><use href="#i-redo"/></svg></button><button id="add" class="ic wide"><svg><use href="#i-plus"/></svg>Add</button><span id="saved" role="status"></span></div>
+
+<nav id="dock" aria-label="Main">
+  <button data-panel="rooms" aria-expanded="false"><svg><use href="#i-plan"/></svg><span>Rooms</span></button>
+  <div id="tools" role="group" aria-label="What a drag does">
+    <button data-mode="walk" aria-pressed="false"><svg><use href="#i-walk"/></svg><span>Walk</span></button>
+    <button data-mode="orbit" aria-pressed="true"><svg><use href="#i-orbit"/></svg><span>Overview</span></button>
+    <button data-mode="move" aria-pressed="false"><svg><use href="#i-chair"/></svg><span>Arrange</span></button>
+  </div>
+  <button data-panel="light" aria-expanded="false"><svg><use href="#i-sun"/></svg><span>Light</span></button>
+  <button data-panel="more" aria-expanded="false"><svg><use href="#i-more"/></svg><span>More</span></button>
+</nav>
+
+<section id="rooms" class="sheet" hidden aria-label="Rooms">
+  <div class="tabs" id="floors" role="tablist"></div>
+  <div id="plan"><img alt="" id="planImg"><div id="pins"></div><i id="me" hidden></i></div>
+  <div id="views" class="list"></div>
+</section>
+<section id="light" class="sheet" hidden aria-label="Light">
+  <h2><label for="time">Time of day</label><output id="timeOut"></output></h2>
+  <input id="time" type="range" min="6" max="23" step="0.1" value="15.5">
+  <div class="tabs" id="hours"><button data-hour="9">Morning</button><button data-hour="13.500">Midday</button><button data-hour="18.900">Evening</button><button data-hour="22">Night</button></div>
+  <div class="line"><span>Lamps</span><div class="tabs"><button id="lampsOn">All on</button><button id="lampsOff">All off</button></div></div>
+</section>
+<section id="more" class="sheet" hidden aria-label="More">
+  <button class="line" id="play" hidden><span>Play the walkthrough</span><svg><use href="#i-play"/></svg></button>
+  <button class="line" id="measure"><span>Measure a distance</span><svg><use href="#i-ruler"/></svg></button>
+  <button class="line" id="projects" hidden><span>Other places</span></button>
+  <h2>Show</h2><div id="levels" class="checks"></div>
+  <h2>Picture</h2><div class="tabs" id="quality"><button data-q="lite">Light</button><button data-q="full">Full detail</button></div><p class="note" id="qNote"></p>
+  <h2>How sure is this?</h2><label class="switch"><span>Colour by evidence</span><input type="checkbox" id="evidenceOn"></label>
+  <ul id="legend" hidden><li><i style="background:#2f8f6b"></i>Measured from data</li><li><i style="background:#3f74c9"></i>Seen in a photo or video</li><li><i style="background:#d08a2e"></i>Inferred, may be wrong</li></ul>
+  <details><summary>Dimensions used</summary><table id="dims"></table></details>
+  <p class="note" id="keysNote">Keys: 1 walk, 2 overview, 3 arrange, 4 measure, M rooms. Walking: W A S D, Shift to go faster, F to use what is in front of you.</p>
+  <button class="line" id="relock" hidden><span>Lock this house again on this device</span></button>
+  <button class="line danger" id="reset"><span>Put all furniture back</span></button>
+</section>
+
+<div id="card" hidden>
+  <div class="about"><strong id="cardName"></strong><span id="cardSize"></span></div>
+  <div class="acts"><button id="rotL" title="Rotate left (Q)"><svg><use href="#i-left"/></svg><span>Left</span></button><button id="rotR" title="Rotate right (E)"><svg><use href="#i-right"/></svg><span>Right</span></button><button id="open" hidden><svg><use href="#i-open"/></svg><span></span></button><button id="dup" title="Duplicate (D)"><svg><use href="#i-copy"/></svg><span>Copy</span></button><button id="del" title="Remove (Delete)"><svg><use href="#i-bin"/></svg><span>Remove</span></button><button id="done"><svg><use href="#i-check"/></svg><span>Done</span></button></div>
+</div>
+
+<p id="filmBar"><strong id="caption" role="status"></strong><span id="filmHow"></span></p>
+
+<div id="load"><img id="poster" alt="" hidden><div class="in">
+  <h1 id="loadTitle"></h1><p id="subtitle"></p>
+  <form id="lock" hidden><h1>This house is private</h1><label for="pass">Password</label><div class="row"><input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button class="big">Open</button></div><label class="keep"><input type="checkbox"><span>Stay unlocked on this device for 30 days</span></label><p role="alert"></p></form>
+  <div id="wait"><progress id="bar" max="1" value="0" aria-label="Loading"></progress><p id="loadText">Loading</p></div>
+  <div id="begin" hidden><button id="goIn" class="big">Walk in</button><button id="goFilm" class="big quiet">Play the walkthrough</button><button id="goOut" class="big quiet">Look from outside</button></div>
+</div></div>
+
+<dialog id="addDlg"><form method="dialog"><h2>Add an item</h2><input type="search" id="find" placeholder="Search" aria-label="Search items"><div id="catalog"></div><button class="quiet">Close</button></form></dialog>
+<dialog id="projDlg"><h2>Your places</h2><div id="projList"></div>
+  <form id="newForm"><h3>Start a new place</h3><label>Name<input name="title" required maxlength="80" placeholder="Grandma's kitchen"></label><label>Anything that helps: address, sizes you remember, what matters most<textarea name="notes" rows="3"></textarea></label><label>Photos, videos, floor plans, screenshots<input name="files" type="file" multiple></label>
+  <div class="row"><button type="submit">Save this material</button><button type="button" class="quiet" id="projClose">Close</button></div><p id="newOut" role="status"></p></form></dialog>
+</body></html>
