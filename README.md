@@ -15,7 +15,8 @@ If you were given the password, open the site and enter it. If not, there is not
 | Password to key | PBKDF2 with SHA-256, 1,000,000 rounds, random salt |
 | Files | AES-256-GCM, each with its own nonce and bound to its own path |
 | File names | HMAC-SHA-256 of the path |
-| "Stay unlocked" | a key the browser can use but not reveal, kept 30 days on that device; "Lock this house again" under More removes it |
+| Remembering a device | after the first time, a key the browser can use but not reveal stays on that device; "Lock this house again" under More removes it |
+| Keeping the files | what was downloaded stays in the browser, still encrypted, so the next visit hardly loads anything; "Lock this house again" removes that too |
 
 ## Rights
 
